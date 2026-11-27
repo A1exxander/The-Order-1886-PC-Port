@@ -139,13 +139,22 @@ def block_writes(elf, mode, shift):
         if elf[start:start + len(original) - 2] != original[:-2]:
             raise ValueError(f'Resolucao: bytes originais divergem em {target:#x}')
         out.append((target, replacement))
-    if mode == '2160':
-        # The 4K branch with the retail 2.40:1 camera (16:9 at high resolutions breaks, as at 1080p).
+    if mode in ('retail', '1080', '1440', '2160'):
         target, original, aspect = RETAIL_ASPECT
         start = elf_offset(elf, target + shift, len(original))
         if elf[start:start + 6] != original[:6]:
             raise ValueError(f'Resolucao: proporcao original diverge em {target:#x}')
+
+        custom = os.environ.get('BB_ORDER_ASPECT')
+        if custom:
+            value = float(custom)
+            if not 1.7778 <= value <= 2.4:
+                raise ValueError(f'BB_ORDER_ASPECT fora de 1.7778..2.4: {custom}')
+            aspect = 1920.0 / (round(1920.0 / value / 2.0) * 2)
+            print(f'The Order: camera {aspect:.4f}:1 (BB_ORDER_ASPECT, EXPERIMENTAL)')
+
         out.append((target + 6, struct.pack('<f', aspect)))
+
     print('The Order: resolucao forcada para 3840x2160 (ramo -use4K do jogo, camera 2.40:1, EXPERIMENTAL)'
           if mode == '2160' else 'The Order: resolucao forcada para 1920x1080 (2 escritas)')
     rect = os.environ.get('BB_ORDER_SCENE_RECT')

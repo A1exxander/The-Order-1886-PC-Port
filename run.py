@@ -157,9 +157,11 @@ def toport_environment(env, config):
             env.setdefault('BB_ORDER_DLSS_MODE', aa)
     # 720 and 1080 keep the dump eboot's 16:9 patches (illusion0001); 2160 is the -use4K branch.
     resolution = setting('order_resolution', 'retail')
+    
     # 2160 stays reachable only through bbport.ini/BB_ORDER_RESOLUTION for investigation.
-    if resolution in ('retail', '1080', '2160'):  # retail: original 1080p + 2.40:1 camera
+    if resolution in ('retail', '1080', '1440', '2160'):  # retail: original 1080p + 2.40:1 camera
         env.setdefault('BB_ORDER_RESOLUTION', resolution)
+        env.setdefault('BB_ORDER_ASPECT', '1.7778') # Set 16:9 Aspect Ratio
     if resolution == '2160':
         env.setdefault('BB_GAME_ARGS', '-use4K')
     # Ultrawide (experimental): the PS4 camera at the monitor's aspect (up to its own 2.40:1)
