@@ -1,3 +1,5 @@
+This is a fork intended to remove the cinematic black bars for The Order 1886 PC Port by IgorAugustoHH
+
 # The Order: 1886 para Windows — TOport
 
 [![Downloads](https://img.shields.io/github/downloads/IgorAugustoHH/The-Order-1886-PC-Port/total?label=downloads&color=c9a227)](https://github.com/IgorAugustoHH/The-Order-1886-PC-Port/releases) [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/486-the-order-1886/)
